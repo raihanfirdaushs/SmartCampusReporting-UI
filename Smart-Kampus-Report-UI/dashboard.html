@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Smart Campus Reporting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F8F8] text-[#0F172A] min-h-screen flex flex-col">
+  <!-- START DEMO ROLE SWITCHER (HAPUS BLOK INI UNTUK PRODUKSI) -->
+  <div id="demo-role-switcher" class="bg-slate-900 text-white px-4 py-2 text-xs border-b border-slate-800 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#FFBF00]"></span>
+        <span class="font-semibold text-slate-200">Mode Pratinjau Peran:</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-demo-role="pelapor" class="px-2.5 py-1 rounded-md border text-xs font-semibold transition-colors">Pelapor</button>
+        <button type="button" data-demo-role="petugas" class="px-2.5 py-1 rounded-md border text-xs font-semibold transition-colors">Petugas Sarpras</button>
+        <button type="button" data-demo-role="superadmin" class="px-2.5 py-1 rounded-md border text-xs font-semibold transition-colors">Superadmin</button>
+      </div>
+    </div>
+  </div>
+  <!-- END DEMO ROLE SWITCHER -->
+
+  <div class="flex-1 flex relative">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E2E8F0] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div>
+        <!-- Brand -->
+        <div class="h-16 px-5 border-b border-[#E2E8F0] flex items-center justify-between">
+          <a href="dashboard.html" class="flex items-center gap-3 min-w-0">
+            <img src="./logo-upi.png" alt="Logo UPI" class="w-9 h-9 object-contain shrink-0" />
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-[#0F172A] truncate">Smart Campus Reporting</p>
+              <p class="text-[11px] text-[#64748B] truncate">Sistem Pelaporan Fasilitas Kampus</p>
+            </div>
+          </a>
+          <button type="button" id="sidebar-close-btn" class="lg:hidden p-1 text-[#64748B] hover:text-[#0F172A]" aria-label="Tutup menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="p-4 space-y-1.5">
+          <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] mb-2">Menu Utama</p>
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-[#1D3E7A] text-white text-sm font-semibold">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Dashboard</span>
+          </a>
+          <a id="nav-buat-laporan" href="buat-laporan.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-[#F8F8F8] hover:text-[#0F172A] text-sm font-medium transition-colors">
+            <i data-lucide="file-plus-2" class="w-4 h-4 shrink-0"></i>
+            <span>Buat Laporan</span>
+          </a>
+          <a href="daftar-laporan.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-[#F8F8F8] hover:text-[#0F172A] text-sm font-medium transition-colors">
+            <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+            <span id="nav-daftar-label">Riwayat Laporan</span>
+          </a>
+
+          <!-- Superadmin Extra Menu -->
+          <div id="sidebar-superadmin-section" class="hidden pt-4 mt-4 border-t border-[#E2E8F0] space-y-1.5">
+            <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] mb-2">Administrasi</p>
+            <a id="nav-kelola-akun" href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-[#F8F8F8] hover:text-[#0F172A] text-sm font-medium transition-colors">
+              <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+              <span>Kelola Akun</span>
+            </a>
+            <a id="nav-master-fasilitas" href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-[#F8F8F8] hover:text-[#0F172A] text-sm font-medium transition-colors">
+              <i data-lucide="building" class="w-4 h-4 shrink-0"></i>
+              <span>Master Fasilitas</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="p-4 border-t border-[#E2E8F0]">
+        <a href="login.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-red-50 hover:text-[#991B1B] text-sm font-medium transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar -->
+      <header class="h-16 bg-white border-b border-[#E2E8F0] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8F8F8]" aria-label="Buka menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-[#0F172A]">Dashboard</h1>
+            <p id="dashboard-greeting" class="text-xs text-[#64748B] hidden sm:block">Selamat datang kembali, Raihan</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button type="button" id="notif-btn" class="relative p-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8F8F8] text-[#0F172A] transition-colors" aria-label="Notifikasi">
+              <i data-lucide="bell" class="w-4 h-4 text-[#0F172A]"></i>
+              <span id="notif-badge" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FFBF00] text-[#0F172A] text-[10px] font-bold flex items-center justify-center">2</span>
+            </button>
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white border border-[#E2E8F0] rounded-xl shadow-lg overflow-hidden z-30">
+              <div class="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between">
+                <span class="text-xs font-bold text-[#0F172A]">Notifikasi Terbaru</span>
+                <span class="text-[11px] font-medium text-[#007BA7]">Kampus UPI Cibiru</span>
+              </div>
+              <div id="notif-list" class="max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-2.5 pl-3 border-l border-[#E2E8F0]">
+            <div id="topbar-user-initials" class="w-9 h-9 rounded-full bg-[#1D3E7A] text-white text-xs font-bold flex items-center justify-center shrink-0">RF</div>
+            <div class="hidden sm:block text-left">
+              <p id="topbar-user-name" class="text-xs font-bold text-[#0F172A] leading-tight">Raihan Firdaus</p>
+              <p id="topbar-user-subtitle" class="text-[11px] text-[#64748B] leading-tight mt-0.5">Mahasiswa • 2501651</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Quick Action Banner for Pelapor -->
+        <div id="pelapor-action-bar" class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-sm font-bold text-[#0F172A]">Temukan kendala fasilitas di ruang kelas atau laboratorium?</h2>
+            <p class="text-xs text-[#64748B] mt-0.5">Laporkan kerusakan sarana &amp; prasarana agar segera ditindaklanjuti oleh unit Sarpras UPI Cibiru.</p>
+          </div>
+          <a href="buat-laporan.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1D3E7A] hover:bg-[#007BA7] text-white text-sm font-semibold transition-colors shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Buat Laporan Baru</span>
+          </a>
+        </div>
+
+        <!-- 4 Status Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Pending -->
+          <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#64748B]">Pending</span>
+              <span class="w-8 h-8 rounded-lg bg-[#FEF3C7] text-[#92400E] flex items-center justify-center">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="stat-pending" class="text-2xl font-bold text-[#0F172A] mt-3">0</p>
+            <p id="sub-pending" class="text-xs text-[#64748B] mt-1">Menunggu verifikasi Sarpras</p>
+          </div>
+
+          <!-- Diproses -->
+          <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#64748B]">Diproses</span>
+              <span class="w-8 h-8 rounded-lg bg-[#DBEAFE] text-[#1E40AF] flex items-center justify-center">
+                <i data-lucide="wrench" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="stat-diproses" class="text-2xl font-bold text-[#0F172A] mt-3">0</p>
+            <p id="sub-diproses" class="text-xs text-[#64748B] mt-1">Sedang dalam penanganan</p>
+          </div>
+
+          <!-- Selesai -->
+          <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#64748B]">Selesai</span>
+              <span class="w-8 h-8 rounded-lg bg-[#DCFCE7] text-[#166534] flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="stat-selesai" class="text-2xl font-bold text-[#0F172A] mt-3">0</p>
+            <p id="sub-selesai" class="text-xs text-[#64748B] mt-1">Menunggu ulasan pelapor</p>
+          </div>
+
+          <!-- Closed -->
+          <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#64748B]">Closed</span>
+              <span class="w-8 h-8 rounded-lg bg-[#F1F5F9] text-[#475569] flex items-center justify-center">
+                <i data-lucide="archive" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="stat-closed" class="text-2xl font-bold text-[#0F172A] mt-3">0</p>
+            <p id="sub-closed" class="text-xs text-[#64748B] mt-1">Tiket selesai &amp; diarsipkan</p>
+          </div>
+        </section>
+
+        <!-- Superadmin Charts Section -->
+        <section id="superadmin-charts-section" class="hidden grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-sm font-bold text-[#0F172A]">Rekapitulasi Kerusakan per Kategori</h2>
+                <p class="text-xs text-[#64748B]">Distribusi laporan aktif &amp; selesai bulan berjalan</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#E0F2FE] text-[#0369A1] text-xs font-semibold">Superadmin</span>
+            </div>
+            <div class="h-60">
+              <canvas id="chart-kategori"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-sm font-bold text-[#0F172A]">Rekapitulasi Kerusakan per Lokasi Gedung</h2>
+                <p class="text-xs text-[#64748B]">Kampus UPI di Cibiru</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#E0F2FE] text-[#0369A1] text-xs font-semibold">Live Data</span>
+            </div>
+            <div class="h-60">
+              <canvas id="chart-gedung"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Summary Table: Laporan Terbaru -->
+        <section class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[#0F172A]">Laporan Terbaru</h2>
+              <p id="table-subtitle" class="text-xs text-[#64748B] mt-0.5">Ringkasan tiket fasilitas terkini</p>
+            </div>
+            <a href="daftar-laporan.html" class="text-xs font-semibold text-[#007BA7] hover:underline inline-flex items-center gap-1">
+              <span>Lihat semua laporan</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#F8F8F8] border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                  <th class="py-3 px-5">ID Tiket</th>
+                  <th class="py-3 px-4">Fasilitas &amp; Lokasi</th>
+                  <th class="py-3 px-4">Tanggal</th>
+                  <th class="py-3 px-4">Prioritas</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="recent-reports-body" class="divide-y divide-[#E2E8F0] text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-[#E2E8F0] bg-white py-3.5 px-6 text-center">
+        <p class="text-xs text-[#64748B]">
+          Dikembangkan oleh Kelompok 2 – 3A Teknik Komputer, Kampus UPI di Cibiru
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script>
+    let chartKategori = null;
+    let chartGedung = null;
+
+    function renderCharts(tickets) {
+      if (typeof Chart === 'undefined') return;
+
+      const catCounts = {};
+      const bldCounts = {};
+
+      tickets.forEach((t) => {
+        catCounts[t.category] = (catCounts[t.category] || 0) + 1;
+        const bld = t.location.split(' - ')[0];
+        bldCounts[bld] = (bldCounts[bld] || 0) + 1;
+      });
+
+      const ctxKat = document.getElementById('chart-kategori');
+      const ctxGed = document.getElementById('chart-gedung');
+
+      if (chartKategori) chartKategori.destroy();
+      if (chartGedung) chartGedung.destroy();
+
+      chartKategori = new Chart(ctxKat, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(catCounts),
+          datasets: [
+            {
+              label: 'Jumlah Laporan',
+              data: Object.values(catCounts),
+              backgroundColor: ['#1D3E7A', '#007BA7', '#4AB7E0', '#FFBF00', '#64748B'],
+              borderRadius: 6,
+              barThickness: 26,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1, font: { family: 'Plus Jakarta Sans', size: 11 } } },
+            x: { ticks: { font: { family: 'Plus Jakarta Sans', size: 11 } } },
+          },
+        },
+      });
+
+      chartGedung = new Chart(ctxGed, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(bldCounts),
+          datasets: [
+            {
+              label: 'Total Tiket',
+              data: Object.values(bldCounts),
+              backgroundColor: '#1D3E7A',
+              hoverBackgroundColor: '#007BA7',
+              borderRadius: 6,
+              barThickness: 28,
+            },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, ticks: { stepSize: 1, font: { family: 'Plus Jakarta Sans', size: 11 } } },
+            y: { ticks: { font: { family: 'Plus Jakarta Sans', size: 11 } } },
+          },
+        },
+      });
+    }
+
+    window.onCampusRoleChange = function (role, profile) {
+      const tickets = window.SmartCampus.getTickets();
+      const visibleTickets = role === 'pelapor' ? tickets.filter((t) => t.isOwnReport) : tickets;
+
+      document.getElementById('dashboard-greeting').textContent = profile.greeting;
+      document.getElementById('pelapor-action-bar').classList.toggle('hidden', role !== 'pelapor');
+
+      // Stat counts
+      const counts = { Pending: 0, Diproses: 0, Selesai: 0, Closed: 0 };
+      visibleTickets.forEach((t) => {
+        if (counts[t.status] !== undefined) counts[t.status] += 1;
+      });
+
+      document.getElementById('stat-pending').textContent = counts.Pending;
+      document.getElementById('stat-diproses').textContent = counts.Diproses;
+      document.getElementById('stat-selesai').textContent = counts.Selesai;
+      document.getElementById('stat-closed').textContent = counts.Closed;
+
+      const subText = {
+        pelapor: {
+          pending: 'Laporan Anda menunggu verifikasi',
+          diproses: 'Sedang ditangani teknisi',
+          selesai: 'Siap diberi rating & ditutup',
+          closed: 'Riwayat laporan selesai',
+          table: 'Daftar laporan yang Anda kirimkan',
+        },
+        petugas: {
+          pending: 'Antrean baru perlu penetapan prioritas',
+          diproses: 'Unit sedang dalam perbaikan',
+          selesai: 'Menunggu konfirmasi pelapor',
+          closed: 'Arsip perbaikan tuntas',
+          table: 'Antrean laporan masuk yang perlu ditindaklanjuti',
+        },
+        superadmin: {
+          pending: 'Total laporan menunggu di seluruh gedung',
+          diproses: 'Total unit dalam proses perbaikan',
+          selesai: 'Total perbaikan rampung bulan ini',
+          closed: 'Total tiket terverifikasi selesai',
+          table: 'Rekapitulasi tiket terbaru lintas unit kampus',
+        },
+      }[role];
+
+      document.getElementById('sub-pending').textContent = subText.pending;
+      document.getElementById('sub-diproses').textContent = subText.diproses;
+      document.getElementById('sub-selesai').textContent = subText.selesai;
+      document.getElementById('sub-closed').textContent = subText.closed;
+      document.getElementById('table-subtitle').textContent = subText.table;
+
+      // Superadmin chart toggle
+      const chartSection = document.getElementById('superadmin-charts-section');
+      if (role === 'superadmin') {
+        chartSection.classList.remove('hidden');
+        chartSection.classList.add('grid');
+        renderCharts(tickets);
+      } else {
+        chartSection.classList.add('hidden');
+        chartSection.classList.remove('grid');
+      }
+
+      // Render table (max 5 rows)
+      const tbody = document.getElementById('recent-reports-body');
+      const rows = visibleTickets.slice(0, 5);
+      tbody.innerHTML = rows
+        .map(
+          (t) => `
+        <tr class="hover:bg-[#F8F8F8] transition-colors">
+          <td class="py-3.5 px-5 font-semibold text-[#1D3E7A] whitespace-nowrap">#${t.id}</td>
+          <td class="py-3.5 px-4">
+            <p class="font-semibold text-[#0F172A]">${t.facility}</p>
+            <p class="text-xs text-[#64748B] mt-0.5">${t.location}</p>
+          </td>
+          <td class="py-3.5 px-4 text-xs text-[#64748B] whitespace-nowrap">${t.date}</td>
+          <td class="py-3.5 px-4 whitespace-nowrap">${window.SmartCampus.renderPriorityBadge(t.priority)}</td>
+          <td class="py-3.5 px-4 whitespace-nowrap">${window.SmartCampus.renderStatusBadge(t.status)}</td>
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <a href="detail-tiket.html?id=${t.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#007BA7] text-xs font-semibold text-[#1D3E7A] hover:text-[#007BA7] transition-colors">
+              <span>Lihat Detail</span>
+            </a>
+          </td>
+        </tr>
+      `
+        )
+        .join('');
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.SmartCampus.initLayout();
+    });
+  </script>
+</body>
+</html>

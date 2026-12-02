@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Tiket — Smart Campus Reporting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F8F8] text-[#0F172A] min-h-screen flex flex-col">
+  <!-- START DEMO ROLE SWITCHER (HAPUS BLOK INI UNTUK PRODUKSI) -->
+  <div id="demo-role-switcher" class="bg-slate-900 text-white px-4 py-2 text-xs border-b border-slate-800 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#FFBF00]"></span>
+        <span class="font-semibold text-slate-200">Mode Pratinjau Peran:</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-demo-role="pelapor" class="px-2.5 py-1 rounded-md border text-xs font-semibold transition-colors">Pelapor</button>
+        <button type="button" data-demo-role="petugas" class="px-2.5 py-1 rounded-md border text-xs font-semibold transition-colors">Petugas Sarpras</button>
+        <button type="button" data-demo-role="superadmin" class="px-2.5 py-1 rounded-md border text-xs font-semibold transition-colors">Superadmin</button>
+      </div>
+    </div>
+  </div>
+  <!-- END DEMO ROLE SWITCHER -->
+
+  <div class="flex-1 flex relative">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E2E8F0] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div>
+        <div class="h-16 px-5 border-b border-[#E2E8F0] flex items-center justify-between">
+          <a href="dashboard.html" class="flex items-center gap-3 min-w-0">
+            <img src="./logo-upi.png" alt="Logo UPI" class="w-9 h-9 object-contain shrink-0" />
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-[#0F172A] truncate">Smart Campus Reporting</p>
+              <p class="text-[11px] text-[#64748B] truncate">Sistem Pelaporan Fasilitas Kampus</p>
+            </div>
+          </a>
+          <button type="button" id="sidebar-close-btn" class="lg:hidden p-1 text-[#64748B] hover:text-[#0F172A]" aria-label="Tutup menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="p-4 space-y-1.5">
+          <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] mb-2">Menu Utama</p>
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-[#F8F8F8] hover:text-[#0F172A] text-sm font-medium transition-colors">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Dashboard</span>
+          </a>
+          <a id="nav-buat-laporan" href="buat-laporan.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-[#F8F8F8] hover:text-[#0F172A] text-sm font-medium transition-colors">
+            <i data-lucide="file-plus-2" class="w-4 h-4 shrink-0"></i>
+            <span>Buat Laporan</span>
+          </a>
+          <a href="daftar-laporan.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-[#1D3E7A] text-white text-sm font-semibold">
+            <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+            <span id="nav-daftar-label">Riwayat Laporan</span>
+          </a>
+
+          <div id="sidebar-superadmin-section" class="hidden pt-4 mt-4 border-t border-[#E2E8F0] space-y-1.5">
+            <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] mb-2">Administrasi</p>
+            <a id="nav-kelola-akun" href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-[#F8F8F8] hover:text-[#0F172A] text-sm font-medium transition-colors">
+              <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+              <span>Kelola Akun</span>
+            </a>
+            <a id="nav-master-fasilitas" href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-[#F8F8F8] hover:text-[#0F172A] text-sm font-medium transition-colors">
+              <i data-lucide="building" class="w-4 h-4 shrink-0"></i>
+              <span>Master Fasilitas</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-[#E2E8F0]">
+        <a href="login.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#64748B] hover:bg-red-50 hover:text-[#991B1B] text-sm font-medium transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar -->
+      <header class="h-16 bg-white border-b border-[#E2E8F0] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8F8F8]" aria-label="Buka menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-[#0F172A]">Detail Tiket Laporan</h1>
+            <p class="text-xs text-[#64748B] hidden sm:block">Informasi kerusakan dan siklus penanganan Sarpras</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="relative">
+            <button type="button" id="notif-btn" class="relative p-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8F8F8] text-[#0F172A] transition-colors" aria-label="Notifikasi">
+              <i data-lucide="bell" class="w-4 h-4 text-[#0F172A]"></i>
+              <span id="notif-badge" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FFBF00] text-[#0F172A] text-[10px] font-bold flex items-center justify-center">2</span>
+            </button>
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white border border-[#E2E8F0] rounded-xl shadow-lg overflow-hidden z-30">
+              <div class="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between">
+                <span class="text-xs font-bold text-[#0F172A]">Notifikasi Terbaru</span>
+                <span class="text-[11px] font-medium text-[#007BA7]">Kampus UPI Cibiru</span>
+              </div>
+              <div id="notif-list" class="max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 pl-3 border-l border-[#E2E8F0]">
+            <div id="topbar-user-initials" class="w-9 h-9 rounded-full bg-[#1D3E7A] text-white text-xs font-bold flex items-center justify-center shrink-0">RF</div>
+            <div class="hidden sm:block text-left">
+              <p id="topbar-user-name" class="text-xs font-bold text-[#0F172A] leading-tight">Raihan Firdaus</p>
+              <p id="topbar-user-subtitle" class="text-[11px] text-[#64748B] leading-tight mt-0.5">Mahasiswa • 2501651</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-5">
+        <!-- Back Button -->
+        <div>
+          <a href="daftar-laporan.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007BA7] hover:underline">
+            <span>← Kembali ke Daftar Laporan</span>
+          </a>
+        </div>
+
+        <!-- 2-Column Layout (65% Left / 35% Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left Column: Info & Dynamic Role Action -->
+          <div class="lg:col-span-8 space-y-5">
+            <!-- Ticket Info Card -->
+            <section class="bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5 sm:p-6 space-y-5">
+              <!-- Ticket Header -->
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+                <div>
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <span id="ticket-code" class="text-lg font-bold text-[#1D3E7A]">#TIK-2026-004</span>
+                    <span id="ticket-status-badge"></span>
+                    <span id="ticket-priority-badge"></span>
+                  </div>
+                  <h2 id="ticket-facility" class="text-base font-bold text-[#0F172A] mt-2">AC Split Daikin 2PK</h2>
+                </div>
+                <span id="ticket-date" class="text-xs text-[#64748B]">30 Nov 2026, 09:30</span>
+              </div>
+
+              <!-- Meta Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                <div class="bg-[#F8F8F8] border border-[#E2E8F0] rounded-lg p-3">
+                  <p class="text-[#64748B] font-medium">Pelapor</p>
+                  <p id="ticket-reporter" class="text-[#0F172A] font-semibold mt-1"></p>
+                </div>
+                <div class="bg-[#F8F8F8] border border-[#E2E8F0] rounded-lg p-3">
+                  <p class="text-[#64748B] font-medium">Lokasi Gedung</p>
+                  <p id="ticket-location" class="text-[#0F172A] font-semibold mt-1"></p>
+                </div>
+                <div class="bg-[#F8F8F8] border border-[#E2E8F0] rounded-lg p-3">
+                  <p class="text-[#64748B] font-medium">Kategori</p>
+                  <p id="ticket-category" class="text-[#0F172A] font-semibold mt-1"></p>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">Deskripsi Kerusakan</h3>
+                <p id="ticket-description" class="text-sm text-[#0F172A] leading-relaxed"></p>
+              </div>
+
+              <!-- Photo Evidence -->
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">Foto Bukti Kerusakan</h3>
+                <div class="border border-[#E2E8F0] rounded-xl overflow-hidden bg-[#F8F8F8]">
+                  <img id="ticket-photo" src="./assets/bukti-ac.jpg" alt="Foto Bukti Kerusakan Fasilitas" class="w-full max-h-80 object-cover" />
+                </div>
+              </div>
+            </section>
+
+            <!-- Dynamic Action Panel: Petugas Sarpras -->
+            <section id="panel-petugas" class="hidden bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5 sm:p-6">
+              <div class="flex items-center gap-2.5 pb-4 border-b border-[#E2E8F0]">
+                <span class="w-8 h-8 rounded-lg bg-[#DBEAFE] text-[#1E40AF] flex items-center justify-center">
+                  <i data-lucide="wrench" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h3 class="text-sm font-bold text-[#0F172A]">Tindak Lanjut Petugas Sarpras</h3>
+                  <p class="text-xs text-[#64748B]">Tetapkan tingkat prioritas dan perbarui status pengerjaan tiket.</p>
+                </div>
+              </div>
+
+              <form id="form-petugas-update" class="mt-4 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="petugas-priority" class="block text-xs font-semibold text-[#0F172A] mb-1.5">Tingkat Prioritas</label>
+                    <select id="petugas-priority" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7]">
+                      <option value="Rendah">Rendah</option>
+                      <option value="Sedang">Sedang</option>
+                      <option value="Tinggi">Tinggi</option>
+                      <option value="Darurat">Darurat</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="petugas-status" class="block text-xs font-semibold text-[#0F172A] mb-1.5">Status Pengerjaan</label>
+                    <select id="petugas-status" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7]">
+                      <option value="Pending">Pending</option>
+                      <option value="Diproses">Diproses</option>
+                      <option value="Selesai">Selesai</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="petugas-note" class="block text-xs font-semibold text-[#0F172A] mb-1.5">Catatan Penanganan Teknis</label>
+                  <textarea id="petugas-note" rows="2" placeholder="Contoh: Saluran pembuangan AC telah dibersihkan dan unit diuji normal." class="w-full px-3.5 py-2 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7]"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                  <button type="submit" class="px-4 py-2.5 rounded-lg bg-[#1D3E7A] hover:bg-[#007BA7] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span>Simpan Pembaruan</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Dynamic Action Panel: Pelapor (Evaluasi & Feedback) -->
+            <section id="panel-pelapor" class="hidden bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5 sm:p-6">
+              <div class="flex items-center gap-2.5 pb-4 border-b border-[#E2E8F0]">
+                <span class="w-8 h-8 rounded-lg bg-[#FEF3C7] text-[#92400E] flex items-center justify-center">
+                  <i data-lucide="star" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h3 class="text-sm font-bold text-[#0F172A]">Evaluasi &amp; Feedback Perbaikan</h3>
+                  <p class="text-xs text-[#64748B]">Berikan penilaian kualitas perbaikan untuk menutup tiket laporan.</p>
+                </div>
+              </div>
+
+              <!-- State 1: Active when status === Selesai -->
+              <form id="form-pelapor-feedback" class="mt-4 space-y-4 hidden">
+                <div>
+                  <label class="block text-xs font-semibold text-[#0F172A] mb-2">Rating Kepuasan (1–5 Bintang)</label>
+                  <div id="star-rating" class="flex items-center gap-1.5">
+                    <button type="button" data-star="1" class="star-btn p-1 text-slate-300 hover:scale-110 transition-transform" aria-label="1 Bintang">
+                      <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    </button>
+                    <button type="button" data-star="2" class="star-btn p-1 text-slate-300 hover:scale-110 transition-transform" aria-label="2 Bintang">
+                      <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    </button>
+                    <button type="button" data-star="3" class="star-btn p-1 text-slate-300 hover:scale-110 transition-transform" aria-label="3 Bintang">
+                      <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    </button>
+                    <button type="button" data-star="4" class="star-btn p-1 text-slate-300 hover:scale-110 transition-transform" aria-label="4 Bintang">
+                      <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    </button>
+                    <button type="button" data-star="5" class="star-btn p-1 text-slate-300 hover:scale-110 transition-transform" aria-label="5 Bintang">
+                      <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    </button>
+                    <span id="star-label" class="ml-2 text-xs font-semibold text-[#64748B]">5 / 5 Bintang</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="pelapor-review" class="block text-xs font-semibold text-[#0F172A] mb-1.5">Ulasan Perbaikan</label>
+                  <textarea id="pelapor-review" rows="3" required placeholder="Tuliskan tanggapan Anda mengenai hasil perbaikan fasilitas..." class="w-full px-3.5 py-2 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7]"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                  <button type="submit" class="px-4 py-2.5 rounded-lg bg-[#1D3E7A] hover:bg-[#007BA7] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Kirim Feedback &amp; Tutup Tiket</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- State 2: Waiting for Selesai -->
+              <div id="pelapor-waiting-msg" class="mt-4 p-3.5 rounded-lg bg-[#F8F8F8] border border-[#E2E8F0] text-xs text-[#64748B] hidden">
+                Panel evaluasi akan aktif setelah Petugas Sarpras menyelesaikan perbaikan (status <span class="font-semibold text-[#166534]">Selesai</span>).
+              </div>
+
+              <!-- State 3: Already Closed -->
+              <div id="pelapor-closed-summary" class="mt-4 p-4 rounded-lg bg-[#F8F8F8] border border-[#E2E8F0] space-y-2 hidden">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#0F172A]">Ulasan Terkirim</span>
+                  <span id="closed-rating-text" class="text-xs font-bold text-[#92400E] bg-[#FEF3C7] px-2.5 py-0.5 rounded-full"></span>
+                </div>
+                <p id="closed-feedback-text" class="text-xs text-[#64748B] leading-relaxed"></p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Vertical Timeline -->
+          <aside class="lg:col-span-4 bg-white border border-[#E2E8F0] rounded-xl shadow-xs p-5 sm:p-6">
+            <h3 class="text-sm font-bold text-[#0F172A] pb-4 border-b border-[#E2E8F0]">Timeline Riwayat Status</h3>
+            <ol id="ticket-timeline" class="mt-5 space-y-6 relative before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E2E8F0]"></ol>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="border-t border-[#E2E8F0] bg-white py-3.5 px-6 text-center">
+        <p class="text-xs text-[#64748B]">
+          Dikembangkan oleh Kelompok 2 – 3A Teknik Komputer, Kampus UPI di Cibiru
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script>
+    let activeTicketId = 'TIK-2026-004';
+    let selectedRating = 5;
+
+    function getTicketIdFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('id') || 'TIK-2026-004';
+    }
+
+    function updateStarUI(rating) {
+      selectedRating = rating;
+      document.querySelectorAll('.star-btn').forEach((btn) => {
+        const val = Number(btn.getAttribute('data-star'));
+        if (val <= rating) {
+          btn.classList.add('text-[#FFBF00]');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('text-[#FFBF00]');
+          btn.classList.add('text-slate-300');
+        }
+      });
+      document.getElementById('star-label').textContent = `${rating} / 5 Bintang`;
+    }
+
+    function renderTicket() {
+      const tickets = window.SmartCampus.getTickets();
+      const ticket = tickets.find((t) => t.id === activeTicketId) || tickets[0];
+      activeTicketId = ticket.id;
+
+      document.getElementById('ticket-code').textContent = `#${ticket.id}`;
+      document.getElementById('ticket-status-badge').innerHTML = window.SmartCampus.renderStatusBadge(ticket.status);
+      document.getElementById('ticket-priority-badge').innerHTML = window.SmartCampus.renderPriorityBadge(ticket.priority);
+      document.getElementById('ticket-facility').textContent = ticket.facility;
+      document.getElementById('ticket-date').textContent = ticket.date;
+      document.getElementById('ticket-reporter').textContent = ticket.reporter;
+      document.getElementById('ticket-location').textContent = ticket.location;
+      document.getElementById('ticket-category').textContent = ticket.category;
+      document.getElementById('ticket-description').textContent = ticket.description;
+      document.getElementById('ticket-photo').src = ticket.photo || './assets/bukti-ac.jpg';
+
+      // Timeline
+      const dotColorMap = {
+        Pending: 'bg-[#FFBF00] border-[#FEF3C7]',
+        Diproses: 'bg-[#007BA7] border-[#DBEAFE]',
+        Selesai: 'bg-[#166534] border-[#DCFCE7]',
+        Closed: 'bg-[#475569] border-[#F1F5F9]',
+      };
+
+      const timelineEl = document.getElementById('ticket-timeline');
+      timelineEl.innerHTML = ticket.timeline
+        .map(
+          (item) => `
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-1 w-6 h-6 rounded-full border-4 ${dotColorMap[item.status] || 'bg-[#1D3E7A] border-slate-100'}"></span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <p class="text-xs font-bold text-[#0F172A]">${item.title}</p>
+            ${window.SmartCampus.renderStatusBadge(item.status)}
+          </div>
+          <p class="text-[11px] text-[#64748B] mt-1">${item.time} • ${item.actor}</p>
+          <p class="text-xs text-[#0F172A] mt-1.5 leading-relaxed bg-[#F8F8F8] border border-[#E2E8F0] rounded-lg p-2.5">${item.note}</p>
+        </li>
+      `
+        )
+        .join('');
+
+      // Role panels
+      const role = window.SmartCampus.getActiveRole();
+      const panelPetugas = document.getElementById('panel-petugas');
+      const panelPelapor = document.getElementById('panel-pelapor');
+
+      panelPetugas.classList.toggle('hidden', role !== 'petugas');
+      panelPelapor.classList.toggle('hidden', role !== 'pelapor');
+
+      if (role === 'petugas') {
+        document.getElementById('petugas-priority').value = ticket.priority;
+        document.getElementById('petugas-status').value = ticket.status === 'Closed' ? 'Selesai' : ticket.status;
+      }
+
+      if (role === 'pelapor') {
+        const formFeedback = document.getElementById('form-pelapor-feedback');
+        const waitingMsg = document.getElementById('pelapor-waiting-msg');
+        const closedSummary = document.getElementById('pelapor-closed-summary');
+
+        formFeedback.classList.toggle('hidden', ticket.status !== 'Selesai');
+        waitingMsg.classList.toggle('hidden', ticket.status !== 'Pending' && ticket.status !== 'Diproses');
+        closedSummary.classList.toggle('hidden', ticket.status !== 'Closed');
+
+        if (ticket.status === 'Closed') {
+          document.getElementById('closed-rating-text').textContent = `${ticket.rating || 5} / 5 Bintang`;
+          document.getElementById('closed-feedback-text').textContent =
+            ticket.feedback || 'Perbaikan telah dikonfirmasi selesai oleh pelapor.';
+        }
+      }
+    }
+
+    window.onCampusRoleChange = function () {
+      renderTicket();
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      activeTicketId = getTicketIdFromQuery();
+      window.SmartCampus.initLayout();
+      updateStarUI(5);
+
+      document.querySelectorAll('.star-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          updateStarUI(Number(btn.getAttribute('data-star')));
+        });
+      });
+
+      // Petugas Update Submit
+      document.getElementById('form-petugas-update').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const tickets = window.SmartCampus.getTickets();
+        const idx = tickets.findIndex((t) => t.id === activeTicketId);
+        if (idx === -1) return;
+
+        const nextPriority = document.getElementById('petugas-priority').value;
+        const nextStatus = document.getElementById('petugas-status').value;
+        const noteInput = document.getElementById('petugas-note').value.trim();
+
+        tickets[idx].priority = nextPriority;
+        tickets[idx].status = nextStatus;
+        tickets[idx].timeline.push({
+          status: nextStatus,
+          title: nextStatus === 'Selesai' ? 'Perbaikan Rampung' : 'Pembaruan Status Petugas',
+          time: '02 Des 2026, Baru saja',
+          actor: 'Hendra Wijaya, S.T. (Petugas Sarpras)',
+          note: noteInput || `Prioritas ditetapkan ${nextPriority} dan status diperbarui menjadi ${nextStatus}.`,
+        });
+
+        window.SmartCampus.saveTickets(tickets);
+        document.getElementById('petugas-note').value = '';
+        renderTicket();
+        window.SmartCampus.showToast(`Tiket #${activeTicketId} berhasil diperbarui (${nextStatus}).`, 'success');
+      });
+
+      // Pelapor Feedback Submit
+      document.getElementById('form-pelapor-feedback').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const tickets = window.SmartCampus.getTickets();
+        const idx = tickets.findIndex((t) => t.id === activeTicketId);
+        if (idx === -1) return;
+
+        const review = document.getElementById('pelapor-review').value.trim();
+        tickets[idx].status = 'Closed';
+        tickets[idx].rating = selectedRating;
+        tickets[idx].feedback = review;
+        tickets[idx].timeline.push({
+          status: 'Closed',
+          title: 'Feedback & Arsip',
+          time: '02 Des 2026, Baru saja',
+          actor: 'Raihan Firdaus',
+          note: `Pelapor memberikan rating ${selectedRating}/5 bintang: "${review}"`,
+        });
+
+        window.SmartCampus.saveTickets(tickets);
+        renderTicket();
+        window.SmartCampus.showToast(`Terima kasih! Tiket #${activeTicketId} resmi ditutup (Closed).`, 'success');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — Smart Campus Reporting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F8F8] text-[#0F172A] min-h-screen flex flex-col justify-between">
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-4xl bg-white border border-[#E2E8F0] rounded-xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Info Panel (Academic Blue) -->
+      <div class="lg:col-span-5 bg-[#1D3E7A] text-white p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0">
+              <img src="./logo-upi.png" alt="Logo UPI" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <h1 class="text-base font-bold leading-tight">Smart Campus Reporting</h1>
+              <p class="text-xs text-slate-200 mt-0.5">Sistem Pelaporan Fasilitas Kampus</p>
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-[#FFBF00] text-xs font-semibold">
+              <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+              Kampus UPI di Cibiru
+            </span>
+            <h2 class="text-xl font-bold mt-4 leading-snug">
+              Pengelolaan Sarana &amp; Prasarana Terintegrasi
+            </h2>
+            <p class="text-sm text-slate-200 mt-3 leading-relaxed">
+              Laporkan kendala fasilitas ruang kelas, laboratorium, jaringan Wi-Fi, dan kelistrikan secara cepat serta pantau progres penanganannya secara transparan.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-white/15 space-y-2.5 text-xs text-slate-200">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#4AB7E0] shrink-0"></i>
+            <span>Pelacakan status tiket dari Pending hingga Closed</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#4AB7E0] shrink-0"></i>
+            <span>Validasi otomatis pencegah duplikasi laporan</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#4AB7E0] shrink-0"></i>
+            <span>Evaluasi mutu layanan oleh sivitas akademika</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Panel -->
+      <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+        <!-- Tab Switcher -->
+        <div class="flex p-1 bg-[#F8F8F8] border border-[#E2E8F0] rounded-lg mb-6" role="tablist">
+          <button
+            type="button"
+            id="tab-login"
+            role="tab"
+            aria-selected="true"
+            class="flex-1 py-2 text-sm font-semibold rounded-md bg-white text-[#1D3E7A] shadow-xs border border-[#E2E8F0] transition-all"
+          >
+            Masuk
+          </button>
+          <button
+            type="button"
+            id="tab-register"
+            role="tab"
+            aria-selected="false"
+            class="flex-1 py-2 text-sm font-semibold rounded-md text-[#64748B] hover:text-[#0F172A] transition-all"
+          >
+            Daftar Akun
+          </button>
+        </div>
+
+        <!-- Form Masuk -->
+        <form id="form-login" class="space-y-4">
+          <div>
+            <h3 class="text-lg font-bold text-[#0F172A]">Masuk ke Akun Kampus</h3>
+            <p class="text-xs text-[#64748B] mt-1">Gunakan NIM, NIP, atau Email resmi @upi.edu Anda.</p>
+          </div>
+
+          <div>
+            <label for="login-identity" class="block text-xs font-semibold text-[#0F172A] mb-1.5">
+              NIM / NIP / Email Kampus
+            </label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="login-identity"
+                type="text"
+                required
+                value="2501651"
+                placeholder="Contoh: 2501651 atau raihan@upi.edu"
+                class="w-full pl-9 pr-3.5 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7] focus:ring-2 focus:ring-[#4AB7E0]/25"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="login-password" class="block text-xs font-semibold text-[#0F172A]">Kata Sandi</label>
+              <button type="button" id="btn-forgot-password" class="text-xs font-semibold text-[#007BA7] hover:underline">
+                Lupa Kata Sandi?
+              </button>
+            </div>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="login-password"
+                type="password"
+                required
+                value="password123"
+                placeholder="Masukkan kata sandi"
+                class="w-full pl-9 pr-10 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7] focus:ring-2 focus:ring-[#4AB7E0]/25"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-lg bg-[#1D3E7A] hover:bg-[#007BA7] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+          >
+            <span>Masuk</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Form Daftar Akun -->
+        <form id="form-register" class="space-y-4 hidden">
+          <div>
+            <h3 class="text-lg font-bold text-[#0F172A]">Registrasi Akun Pelapor</h3>
+            <p class="text-xs text-[#64748B] mt-1">Daftarkan identitas sivitas akademika Kampus UPI di Cibiru.</p>
+          </div>
+
+          <div>
+            <label for="reg-name" class="block text-xs font-semibold text-[#0F172A] mb-1.5">Nama Lengkap</label>
+            <input
+              id="reg-name"
+              type="text"
+              required
+              placeholder="Contoh: Raihan Firdaus"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7] focus:ring-2 focus:ring-[#4AB7E0]/25"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="reg-id" class="block text-xs font-semibold text-[#0F172A] mb-1.5">NIM / NIP</label>
+              <input
+                id="reg-id"
+                type="text"
+                required
+                placeholder="Contoh: 2501651"
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7] focus:ring-2 focus:ring-[#4AB7E0]/25"
+              />
+            </div>
+            <div>
+              <label for="reg-email" class="block text-xs font-semibold text-[#0F172A] mb-1.5">Email Kampus</label>
+              <input
+                id="reg-email"
+                type="email"
+                required
+                placeholder="nama@upi.edu"
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7] focus:ring-2 focus:ring-[#4AB7E0]/25"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-password" class="block text-xs font-semibold text-[#0F172A] mb-1.5">Kata Sandi</label>
+            <input
+              id="reg-password"
+              type="password"
+              required
+              minlength="6"
+              placeholder="Minimal 6 karakter"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#007BA7] focus:ring-2 focus:ring-[#4AB7E0]/25"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-lg bg-[#1D3E7A] hover:bg-[#007BA7] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+          >
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Daftar Akun</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#E2E8F0] bg-white py-3.5 px-4 text-center">
+    <p class="text-xs text-[#64748B]">
+      Dikembangkan oleh Kelompok 2 – 3A Teknik Komputer, Kampus UPI di Cibiru
+    </p>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      lucide.createIcons();
+
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const formLogin = document.getElementById('form-login');
+      const formRegister = document.getElementById('form-register');
+
+      function switchTab(mode) {
+        const isLogin = mode === 'login';
+        formLogin.classList.toggle('hidden', !isLogin);
+        formRegister.classList.toggle('hidden', isLogin);
+
+        if (isLogin) {
+          tabLogin.classList.add('bg-white', 'text-[#1D3E7A]', 'shadow-xs', 'border', 'border-[#E2E8F0]');
+          tabLogin.classList.remove('text-[#64748B]');
+          tabRegister.classList.remove('bg-white', 'text-[#1D3E7A]', 'shadow-xs', 'border', 'border-[#E2E8F0]');
+          tabRegister.classList.add('text-[#64748B]');
+        } else {
+          tabRegister.classList.add('bg-white', 'text-[#1D3E7A]', 'shadow-xs', 'border', 'border-[#E2E8F0]');
+          tabRegister.classList.remove('text-[#64748B]');
+          tabLogin.classList.remove('bg-white', 'text-[#1D3E7A]', 'shadow-xs', 'border', 'border-[#E2E8F0]');
+          tabLogin.classList.add('text-[#64748B]');
+        }
+      }
+
+      tabLogin.addEventListener('click', () => switchTab('login'));
+      tabRegister.addEventListener('click', () => switchTab('register'));
+
+      formLogin.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = 'dashboard.html';
+      });
+
+      formRegister.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.SmartCampus.showToast('Pendaftaran akun berhasil! Silakan masuk menggunakan NIM/NIP Anda.', 'success');
+        formRegister.reset();
+        switchTab('login');
+      });
+
+      document.getElementById('btn-forgot-password').addEventListener('click', function () {
+        window.SmartCampus.openPreviewModal(
+          'Pemulihan Kata Sandi',
+          'Silakan hubungi Admin Sistem Informasi Kampus UPI di Cibiru atau gunakan layanan reset SSO UPI melalui portal sso.upi.edu.'
+        );
+      });
+    });
+  </script>
+</body>
+</html>
